@@ -235,7 +235,7 @@ body[data-wide] h1 span{display:inline-block}
 <div id="universe"><canvas id="sky" aria-hidden="true"></canvas><i class="meteor"></i><i class="meteor b"></i>
 <header class="shell" id="bar">
 <a class="brand" href="#universe" aria-label="回到首页"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1v26M3 7l22 14M3 21 25 7M10 4l4 4 4-4M10 24l4-4 4 4M3 12l6-1-1-6m12 18-1-6 6-1M3 16l6 1-1 6m12-18-1 6 6 1"/></svg><span id="brand">Dante Dong</span></a>
-<nav><div class="navitems"><a href="#universe">首页</a><a href="#works">作品</a><a href="#board">留言板</a><button data-about>关于我</button></div><button id="music" aria-pressed="false">♫ 圣诞音乐</button><audio id="tune" preload="none" loop src="./starlight.mp3"></audio>
+<nav><div class="navitems"><a href="#universe">首页</a><a href="#works">作品</a><a href="#board">留言板</a><button data-about>关于我</button></div><button id="music" aria-pressed="false">♫ 圣诞音乐</button><audio id="tune" preload="auto" loop playsinline src="./starlight.mp3"></audio>
 <button class="round" id="theme" title="切换浅色模式" aria-label="切换浅色模式"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M1 12h2m18 0h2M4 4l1.5 1.5M18.5 18.5 20 20M20 4l-1.5 1.5M5.5 18.5 4 20"/></svg><svg viewBox="0 0 24 24"><path d="M21 13.5A9 9 0 0 1 10.5 3a9.1 9.1 0 1 0 10.5 10.5Z"/></svg></button></nav></header>
 <div class="hero shell"><div class="intro">
 <div class="eyebrow"><svg><use href="#star"/></svg>CHRISTMAS　/　圣诞特别版</div>
@@ -268,8 +268,8 @@ body[data-wide] h1 span{display:inline-block}
 <img alt="Dante Dong 圣诞艺术签名卡，长按可保存" src="./dante-christmas.png">
 <div><div class="eyebrow">入场必读　·　圣诞特别版</div><h2 id="gtitle">你的圣诞礼物到了</h2>
 <p>恭喜你，在这场圣诞活动中抽中了我的专属签名。点击右下角的「圣诞签名」，就能把它带走。</p>
-<small>Dante Dong 艺术签名纪念卡<br>手机上也可以长按图片保存。</small>
-<div class="actions"><button id="enter" class="pill">进入主页</button><a class="pill primary" download="Dante-Dong-Christmas.png" href="./dante-christmas.png" target="_blank" rel="noopener">下载签名</a></div></div>
+<small>Dante Dong 艺术签名纪念卡<br>手机上也可以长按图片保存。<br>点击进入主页即可播放音乐，右上角可暂停。</small>
+<div class="actions"><button id="enter" class="pill">进入主页 · 播放音乐</button><a class="pill primary" download="Dante-Dong-Christmas.png" href="./dante-christmas.png" target="_blank" rel="noopener">下载签名</a></div></div>
 </dialog>
 <dialog id="secret"><button class="round dialogX" data-close aria-label="收起信笺"><svg><use href="#close"/></svg></button>
 <div class="seal">✦　绝密 · 北境森林邮局</div><h2>哥布林族长的求偶信</h2><p>致能看见这枚信封的人：
@@ -520,12 +520,27 @@ $('share').onclick=async()=>{
  }
  const toggle=document.getElementById('pause'),play=document.getElementById('music'),song=document.getElementById('tune')
  let pause=matchMedia('(prefers-reduced-motion:reduce)').matches,drag=false,dx=0,spin=0,t=0,angle=0,last=0,show=true,v=0,ana,bins
- function sound(){if(!ana&&window.AudioContext){try{let ctx=new AudioContext();ana=ctx.createAnalyser();ana.fftSize=128;bins=new Uint8Array(ana.frequencyBinCount);ctx.createMediaElementSource(song).connect(ana);ana.connect(ctx.destination);ctx.resume()}catch{ana=null}}}
- play.onclick=async()=>{if(!song.paused){song.pause();return}
- if(song.src.startsWith(location.origin+'/')||song.currentSrc.startsWith('https://drui70-netizen.github.io'))sound()
- song.volume=.53;try{await song.play()}catch{play.textContent='重试音乐'}}
- song.onplay=()=>{play.textContent='Ⅱ 暂停音乐';play.setAttribute('aria-pressed','true')}
- song.onpause=()=>{play.textContent='♫ 圣诞音乐';play.setAttribute('aria-pressed','false')}
+ // Let the browser play the MP3 directly; routing it through Web Audio can silence it on mobile Safari.
+ let musicRequest=0, userPaused=false;
+ function musicLabel(text,pressed=false){play.textContent=text;play.setAttribute('aria-pressed',String(pressed))}
+ function startMusic(automatic=false){
+  if(automatic&&userPaused)return;
+  const request=++musicRequest;
+  if(!automatic)userPaused=false;
+  try{song.muted=false;song.volume=.53;if(song.error)song.load();
+   musicLabel('♫ 正在加载音乐');
+   const playing=song.play();
+   if(playing&&playing.catch)playing.catch(()=>{if(request===musicRequest&&song.paused)musicLabel(automatic?'♫ 点击播放音乐':'♫ 点击重试音乐')});
+  }catch{if(request===musicRequest)musicLabel('♫ 点击重试音乐')}
+ }
+ play.onclick=()=>{if(!song.paused){userPaused=true;++musicRequest;song.pause();return}startMusic()};
+ song.addEventListener('playing',()=>musicLabel('Ⅱ 暂停音乐',true));
+ song.addEventListener('waiting',()=>{if(!song.paused)musicLabel('♫ 正在缓冲音乐',true)});
+ song.addEventListener('pause',()=>musicLabel('♫ 圣诞音乐'));
+ song.addEventListener('error',()=>musicLabel('♫ 点击重试音乐'));
+ document.getElementById('enter').addEventListener('click',()=>{if(song.paused&&!userPaused)startMusic()});
+ // Browsers that allow audible autoplay start immediately; others start on the explicit entrance tap.
+ startMusic(true);
  function label(){toggle.classList.toggle('stopped',pause);toggle.title=toggle.ariaLabel=pause?'播放动画':'暂停动画';wrap.classList.toggle('frozen',pause)}
  toggle.onclick=()=>{pause=!pause;label();last=0;paint()}
  function paint(){
