@@ -369,9 +369,152 @@ body.gallery #universe{background:var(--bg)}.gallery #bar{border-bottom:1px soli
 @media(max-width:480px){#music{font-size:12px}#bar nav [data-about]{display:none}.brand{max-width:46%}.gallery #bar nav [data-about]{display:inline-flex}#gateway{gap:8px;padding-inline:16px}}
 @media(max-width:370px){#town .lead,#special .lead{padding:21px 16px}#numbers>div+div{padding-left:12px}#numbers>div{padding-right:13px}#numbers dt{font-size:11px}#town p{font-size:13px}.intro .actions{gap:7px}.intro .pill{padding-inline:13px}.gallery #bar nav [data-about]{display:none}.bulletin{font-size:12px}#paper .postMark svg{width:72px}}
 
+/* Main navigation · the glass and optical layer never distort the labels. */
+#glassDock {
+  --plate:rgba(10,43,38,.78);--rim:#d3fff449;--ink:#e7f4ef;--chosen:#fff3c8;
+  --tint:linear-gradient(113deg,#ffe4a752,#fff1c626 46%,#ddedc338),#84703924;
+  --hx:13%;--hy:15%;--shift:0px;--sx:1;--sy:1;
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:6;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch;
+  width:clamp(414px,38vw,468px);height:58px;padding:6px;border-radius:50px;
+  color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom;
+  -webkit-touch-callout:none;transition:opacity .18s,visibility .18s;
+}
+.light #glassDock {
+  --plate:rgba(242,249,239,.82);--rim:#fffdf7e6;--ink:#234d43;--chosen:#0a4136;
+  --tint:linear-gradient(125deg,#d0fae678,#469c873d 58%,#fff8cc66),#65b5a22e;
+}
+.light body[data-wide] h1 span{background-image:linear-gradient(117deg,#723a13,#8a4519)}
+.light #gateway,.light #see{background:linear-gradient(125deg,#155a4b,#0b3d34);color:#fff8dd;box-shadow:0 6px 20px #17544028}
+.light #gateway:hover,.light #see:hover{background:#165a49}
+.light #glassDock>a,.light #glassDock>button{transition:background .2s}
+#glassDock .glassPlate,#glassDock .glassLens,#glassDock .glassPlate:before,
+#glassDock .glassPlate:after,#glassDock .glassLens:before,#glassDock .glassLens:after {
+  position:absolute;pointer-events:none;inset:0;border-radius:inherit;content:"";
+}
+#glassDock .glassPlate {
+  background:linear-gradient(168deg,#eefffc1c 1%,#ffffff04 44%,#a5ffec0d),var(--plate);
+  box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 3px #fff2,inset 0 -2px 4px #0002,
+    0 7px 28px -4px #0003,0 2px 5px #0001,0 0 0 .5px #1437302b;
+  -webkit-backdrop-filter:blur(18px) saturate(165%);
+  backdrop-filter:blur(18px) saturate(165%);
+}
+#glassDock.has-optics .glassPlate{backdrop-filter:url(#rimGlass) blur(7px) saturate(160%)}
+#glassDock .glassPlate:before {
+  background:radial-gradient(ellipse 106px 66px at var(--hx) var(--hy),#e7fff92e,transparent);
+  opacity:.4;transition:opacity .35s
+}
+#glassDock:is(:hover,.is-held) .glassPlate:before{opacity:1}
+#glassDock .glassPlate:after,#glassDock .glassLens:after{
+  padding:1px;background:linear-gradient(164deg,#ffffff9c 0%,#ffa0 20%,#fffc 31%,#fff1 46%,#fff0 70%,#eafff382 94%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+#glassDock .glassLens{
+  inset:6px auto 6px 6px;width:calc(25% - 3px);background:var(--tint);
+  transform:translate3d(var(--shift),0,0) scale(var(--sx),var(--sy));
+  box-shadow:inset 0 0 0 .8px #fff5, inset 0 2px 4px #fff3, inset 0 -2px 4px #f5f1cd38,
+    0 1px 4px #0002,0 4px 12px #03171124;transition:box-shadow .26s;
+}
+#glassDock .glassLens:before{
+  background:radial-gradient(ellipse 76% 54% at var(--gleam,32%) -6%,#ffffffe8,#fff0 86%),
+    radial-gradient(ellipse 60% 42% at 69% 107%,#fff8d697,transparent 80%),
+    linear-gradient(130deg,transparent 18%,#fff1 44%,transparent 63%);
+  opacity:.67
+}
+#glassDock .glassLens:after{background:linear-gradient(147deg,#fffff2c4 4%,#fff2 38%,#fff0 51%,#ffedb6d9 85%,#fff2)}
+#glassDock.is-held .glassLens{
+  box-shadow:inset 0 0 0 1px #fff9,inset 0 4px 8px #fffffff0,inset 0 -3px 7px #ffe5b473,
+    0 9px 17px -6px #0006,0 0 24px #ffe4a936;
+}
+#glassDock.is-held .glassLens:before{opacity:1}
+#glassDock>a,#glassDock>button{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:7px;
+  font-weight:500;font-size:14px;white-space:nowrap;color:inherit;outline-offset:0;
+  border-radius:inherit;transition:color .2s,background .2s;line-height:1.18;
+}
+#glassDock svg{width:19px;height:19px;pointer-events:none;transition:transform .25s cubic-bezier(.16,.9,.28,1.75)}
+#glassDock .on-glass{color:var(--chosen);font-weight:650}
+#glassDock .on-glass svg{stroke-width:2;fill:currentColor;fill-opacity:.11;transform:scale(1.06)}
+#glassDock.is-held .on-glass svg{transform:scale(1.17) translateY(-1px)}
+#glassDock.is-dragging>*{cursor:grabbing}
+@media(hover:hover){
+  #glassDock:not(.is-held)>:is(a,button):hover:not(.on-glass){background:#ffffff13;color:var(--chosen)}
+  #glassDock:not(.is-held)>:is(a,button):hover svg{transform:translateY(-2px) scale(1.07)}
+}
+#glassTools{display:flex;align-items:center;gap:12px}
+#glassTools #music,#glassTools #theme{
+  display:inline-flex;align-items:center;margin:0;border:1px solid var(--line);height:38px;
+  border-radius:28px;background:linear-gradient(160deg,#ffffff10,#ffffff03),var(--film);
+  box-shadow:inset 0 1px 1px #fff1;transition:background .2s;
+}
+#glassTools #music{padding-inline:14px;font-size:13px}
+#glassTools #music[aria-pressed=true]{background:var(--wash)}
+#glassTools #theme{width:38px}
+#glassTools #music:hover,#glassTools #theme:hover{background:var(--wash)}
+@media(min-width:931px){
+  #board{scroll-margin-top:76px}
+  #works :is(a,button,input,[tabindex]),#board :is(button,input,textarea){scroll-margin-top:90px}
+}
+@media(min-width:931px) and (max-width:1100px){#bar{height:80px}#glassDock{top:11px}#glassTools{gap:7px}#glassTools #music{padding-inline:10px}}
+@media(max-width:930px){
+  #pause{left:0;right:auto;bottom:20px}
+  #glassDock{top:auto;bottom:max(14px,env(safe-area-inset-bottom));height:68px;width:min(91%,402px)}
+  #glassDock>a,#glassDock>button{flex-direction:column;gap:4px;font-size:12px}
+  #glassDock svg{width:21px;height:21px}
+  #giftFloat,#notice{bottom:calc(92px + env(safe-area-inset-bottom))}
+  #giftFloat{width:41px;height:41px;font-size:0;gap:0;padding:0;overflow:hidden}
+  #giftFloat svg{width:19px;height:19px}
+  .end{padding:24px 0 calc(114px + env(safe-area-inset-bottom))}
+  :root{scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  body:has(:is(#board,#works) :is(input,textarea):focus) #glassDock,
+  body:has(:is(#board,#works) :is(input,textarea):focus) #giftFloat{visibility:hidden;opacity:0;pointer-events:none}
+}
+@media(max-width:540px){
+  #glassTools{gap:7px}
+  #glassTools #theme{width:33px;height:33px}
+  #glassTools #music{padding-inline:10px;height:33px;font-size:12px}
+  #glassTools #theme svg{width:17px;height:17px}
+}
+@media(max-width:355px){#bar .brand{font-size:16px;gap:3px;max-width:49%}#glassTools #music{padding-inline:7px}#bar .brand svg{width:19px}}
+@media(max-height:480px) and (max-width:930px) and (orientation:landscape){
+  #glassDock{height:51px;bottom:max(6px,env(safe-area-inset-bottom))}
+  #glassDock>a,#glassDock>button{flex-direction:row;gap:6px}
+  #glassDock svg{width:17px;height:17px}
+  #giftFloat{bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){#glassDock,#glassDock *,#glassDock *:before{transition:none!important}#glassDock svg{transform:none!important}}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){
+  #glassDock .glassPlate{background:var(--paper);backdrop-filter:none!important;-webkit-backdrop-filter:none}
+  #glassDock .glassLens{background:var(--wash);outline:1px solid var(--vio)}
+}
+@media(forced-colors:active){#glassDock .glassPlate{background:Canvas}#glassDock .on-glass{outline:2px solid Highlight}}
+
 </style>
 </head>
-<body data-wide>
+<body data-wide><nav id="glassDock" aria-label="主导航">
+  <div class="glassPlate" aria-hidden="true"></div>
+  <span class="glassLens" aria-hidden="true"></span>
+  <a href="#universe" aria-current="page" draggable="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.7c0-.9.4-1.7 1.1-2.3l6-5a3 3 0 0 1 3.8 0l6 5c.7.6 1.1 1.4 1.1 2.3v7.2a3 3 0 0 1-3 3h-2.6a1 1 0 0 1-1-1v-4.7a1.2 1.2 0 0 0-1.2-1.2h-2.4a1.2 1.2 0 0 0-1.2 1.2v4.7a1 1 0 0 1-1 1H6a3 3 0 0 1-3-3Z"/></svg>首页
+  </a>
+  <a href="#works" draggable="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="7" height="7" rx="2.2"/><rect x="3" y="14" width="7" height="7" rx="2.2"/><rect x="13.5" y="14" width="7" height="7" rx="2.2"/><path d="M17 1.9c.9 3.5 1.7 4.2 4.9 5.1-3.2.8-4 1.5-4.9 4.9-.9-3.4-1.7-4.1-4.9-4.9 3.2-.9 4-1.6 4.9-5.1Z"/></svg>作品
+  </a>
+  <a href="#board" draggable="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 11.4c0 5.2-4.1 8.9-9.5 8.9-1.4 0-2.8-.3-4.1-.8L3 21l1.5-4.2a8.2 8.2 0 0 1-2-5.4C2.5 6.5 6.6 3 12 3s9.5 3.5 9.5 8.4Z"/><path d="M8 11.6h.1m3.85 0h.1m3.85 0h.1" stroke-width="2.5"/></svg>留言板
+  </a>
+  <button type="button" data-about aria-controls="about" aria-haspopup="dialog" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.1" r="4.1"/><path d="M4.1 20.7c.4-4.4 3.4-6.8 7.9-6.8s7.5 2.4 7.9 6.8"/></svg>关于我
+  </button>
+</nav>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="rimGlass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage id="rimField" preserveAspectRatio="none" width="100%" height="100%" result="bump"/>
+    <feDisplacementMap in="SourceGraphic" in2="bump" scale="17" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></defs>
+</svg>
+
 <svg style="display:none" aria-hidden="true"><defs>
 <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2.5c0-6 15-6 15 0V21"/></symbol>
 <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/></symbol>
@@ -381,8 +524,8 @@ body.gallery #universe{background:var(--bg)}.gallery #bar{border-bottom:1px soli
 <div id="universe"><canvas id="sky" aria-hidden="true"></canvas><i class="meteor"></i><i class="meteor b"></i>
 <header class="shell" id="bar">
 <a class="brand" href="#universe" aria-label="回到首页"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1v26M3 7l22 14M3 21 25 7M10 4l4 4 4-4M10 24l4-4 4 4M3 12l6-1-1-6m12 18-1-6 6-1M3 16l6 1-1 6m12-18-1 6 6 1"/></svg><span id="brand">Dante Dong</span></a>
-<nav><div class="navitems"><a href="#universe">首页</a><a href="#works">作品</a><a href="#board">留言板</a><button data-about>关于我</button></div><button id="music" aria-pressed="false">♫ 圣诞音乐</button><audio id="tune" preload="auto" loop playsinline src="./starlight.mp3"></audio>
-<button class="round" id="theme" title="切换浅色模式" aria-label="切换浅色模式"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M1 12h2m18 0h2M4 4l1.5 1.5M18.5 18.5 20 20M20 4l-1.5 1.5M5.5 18.5 4 20"/></svg><svg viewBox="0 0 24 24"><path d="M21 13.5A9 9 0 0 1 10.5 3a9.1 9.1 0 1 0 10.5 10.5Z"/></svg></button></nav></header>
+<div id="glassTools"><button id="music" aria-pressed="false">♫ 圣诞音乐</button><audio id="tune" preload="auto" loop playsinline src="./starlight.mp3"></audio>
+<button class="round" id="theme" title="切换浅色模式" aria-label="切换浅色模式"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M1 12h2m18 0h2M4 4l1.5 1.5M18.5 18.5 20 20M20 4l-1.5 1.5M5.5 18.5 4 20"/></svg><svg viewBox="0 0 24 24"><path d="M21 13.5A9 9 0 0 1 10.5 3a9.1 9.1 0 1 0 10.5 10.5Z"/></svg></button></div></header>
 <div class="hero shell"><div class="intro">
 <div class="eyebrow"><svg><use href="#star"/></svg>CHRISTMAS　/　圣诞特别版</div>
 <h1>Hi, I’m <span id="name">Dante Dong.</span></h1>
@@ -861,5 +1004,180 @@ $('share').onclick=async()=>{
  label();resize();paint();requestAnimationFrame(frame)
 })()
 </script>
-</body>
+<script>(()=>{
+  'use strict'
+  const dock=document.getElementById('glassDock'),lens=dock.querySelector('.glassLens')
+  const tabs=Array.from(dock.querySelectorAll('a,button')),about=document.getElementById('about')
+  const works=document.getElementById('works'),board=document.getElementById('board')
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+  const limit=(n,min,max)=>Math.max(min,Math.min(n,max))
+  const section=()=>about.open?3:!works.hidden?1:
+    (board.getBoundingClientRect().top<Math.min(290,innerHeight*.43)||scrollY+innerHeight>=document.documentElement.scrollHeight-1&&scrollY>1)?2:0
+  let width,step,active=-1,painted=-1,goal=0,pos=0,velocity=0,press=0,frame=0,prev=0
+  let hold=null,scrollFrame=0,suppressUntil=0,flash
+  function draw(){
+    const stretch=reduce.matches?0:Math.min(.24,Math.abs(velocity)*.009)
+    lens.style.setProperty('--shift',(pos*step).toFixed(2)+'px')
+    lens.style.setProperty('--sx',(1+press*.085+stretch).toFixed(4))
+    lens.style.setProperty('--sy',(1+press*.14-stretch*.42).toFixed(4))
+    const next=limit(Math.round(pos),0,3)
+    if(next!==painted){
+      painted=next
+      tabs.forEach((el,i)=>el.classList.toggle('on-glass',i===next))
+    }
+  }
+  function tick(t){
+    frame=0
+    const dt=limit((t-prev)/1000,.004,.033);prev=t
+    const down=hold?1:0
+    if(reduce.matches){pos=goal;velocity=press=0;draw();return}
+    // Two half-steps keep the spring stable on slower displays.
+    for(let i=0;i<2;i++){
+      const force=hold?.drag?1250:505,damping=hold?.drag?61:32
+      velocity+=((goal-pos)*force-velocity*damping)*dt*.5
+      pos+=velocity*dt*.5
+    }
+    press+=(down-press)*(1-Math.exp(-21*dt))
+    if(Math.abs(pos-goal)+Math.abs(velocity)*.025+Math.abs(press-down)<.0015){
+      pos=goal;velocity=0;press=down
+    }else frame=requestAnimationFrame(tick)
+    draw()
+  }
+  function wake(){
+    if(!frame){prev=performance.now()-10;frame=requestAnimationFrame(tick)}
+  }
+  function sync(){
+    const next=section()
+    if(next!==active){
+      active=next
+      tabs.forEach((el,i)=>{if(i===next&&i!==3)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')})
+      tabs[3].setAttribute('aria-expanded',String(about.open))
+    }
+    if(!hold&&goal!==active){goal=active;wake()}
+  }
+  function schedule(){
+    if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;sync()})
+  }
+  function shine(x,y){
+    const r=dock.getBoundingClientRect()
+    dock.style.setProperty('--hx',(x-r.left)+'px')
+    dock.style.setProperty('--hy',(y-r.top)+'px')
+    lens.style.setProperty('--gleam',limit((x-r.left-6)/step-pos,.09,.91)*100+'%')
+    return limit((x-r.left-6)/step-.5,0,3)
+  }
+  function glint(){
+    if(reduce.matches||!lens.animate)return
+    flash?.cancel()
+    flash=lens.animate([
+      {filter:'brightness(1)',offset:0},
+      {filter:'brightness(1.4) saturate(1.12)',offset:.29},
+      {filter:'brightness(1)',offset:1}
+    ],{duration:380,easing:'ease-out'})
+  }
+  function end(){
+    const was=hold
+    hold=null
+    dock.classList.remove('is-held','is-dragging')
+    if(was&&dock.hasPointerCapture(was.id))dock.releasePointerCapture(was.id)
+    goal=active;wake()
+  }
+  dock.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+    const item=e.target.closest('a,button')
+    if(!item)return
+    suppressUntil=0
+    hold={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false,item}
+    goal=tabs.indexOf(item)
+    dock.classList.add('is-held')
+    shine(e.clientX,e.clientY);wake()
+  })
+  dock.addEventListener('pointermove',e=>{
+    if(!e.isPrimary||hold&&hold.id!==e.pointerId)return
+    const slide=shine(e.clientX,e.clientY)
+    if(!hold)return
+    if(!hold.drag&&Math.abs(e.clientX-hold.x)>6){
+      hold.drag=true
+      dock.setPointerCapture(e.pointerId)
+      dock.classList.add('is-dragging')
+    }
+    if(hold.drag){goal=slide;wake()}
+  })
+  dock.addEventListener('pointerleave',()=>{
+    if(hold&&!hold.drag)end()
+    if(!hold){dock.style.removeProperty('--hx');dock.style.removeProperty('--hy');lens.style.removeProperty('--gleam')}
+  })
+  const cancelled=e=>{if(hold&&hold.id===e.pointerId)end()}
+  dock.addEventListener('pointercancel',cancelled)
+  dock.addEventListener('touchmove',e=>{
+    if(hold?.drag&&e.touches.length===1&&e.cancelable)e.preventDefault()
+  },{passive:false})
+  dock.addEventListener('touchend',e=>{
+    if(performance.now()<suppressUntil&&e.cancelable)e.preventDefault()
+  },{passive:false})
+  // Touch screens transfer implicit capture from the tapped link to this nav.
+  dock.addEventListener('lostpointercapture',e=>{if(e.target===dock)cancelled(e)})
+  window.addEventListener('blur',()=>{if(hold)end()})
+  dock.addEventListener('pointerup',e=>{
+    if(!hold||hold.id!==e.pointerId)return
+    const dragged=hold.drag,index=dragged?Math.round(shine(e.clientX,e.clientY)):tabs.indexOf(hold.item)
+    const tap=e.pointerType==='touch'&&Math.abs(e.clientY-hold.y)<12
+    const box=dock.getBoundingClientRect()
+    end()
+    // A mobile browser may omit its click just after a swipe. Commit on release
+    // and discard the corresponding compatibility click when one does arrive.
+    if(dragged||tap){
+      suppressUntil=performance.now()+480
+      if(e.clientY>=box.top-30&&e.clientY<=box.bottom+30){
+        if(dragged||index===3)tabs[index].focus({preventScroll:true})
+        tabs[index].click()
+      }
+    }
+  })
+  dock.addEventListener('click',e=>{
+    if(e.detail&&performance.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation();return}
+    const item=e.target.closest('a,button')
+    if(!item||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+    goal=tabs.indexOf(item);glint();wake()
+    if(item.hash&&item.hash===location.hash){e.preventDefault();routeGallery()}
+    schedule()
+  },true)
+  dock.addEventListener('keydown',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return
+    const n=tabs.indexOf(e.target)
+    const to={ArrowLeft:(n+3)%4,ArrowRight:(n+1)%4,Home:0,End:3}[e.key]
+    if(Number.isInteger(to)){e.preventDefault();tabs[to].focus({preventScroll:true})}
+    if(n<3&&e.key===' '){e.preventDefault();tabs[n].click()}
+  })
+  // Generate the capsule's normal map only when its size changes.
+  function optics(w,h){
+    if(!window.chrome||!CSS.supports('backdrop-filter','url(#rimGlass) blur(7px)'))return
+    try{
+      const c=document.createElement('canvas');c.width=w;c.height=h
+      const ctx=c.getContext('2d'),field=ctx.createImageData(w,h),r=h/2
+      for(let y=0,k=0;y<h;y++)for(let x=0;x<w;x++,k+=4){
+        const dx=x+.5-limit(x+.5,r,w-r),dy=y+.5-r
+        const length=Math.hypot(dx,dy),depth=limit((r-length)/12,0,1)
+        const slope=103*Math.sin(Math.PI*depth)/Math.max(length,.01)
+        field.data[k]=128-dx*slope
+        field.data[k+1]=128-dy*slope
+        field.data[k+2]=128;field.data[k+3]=255
+      }
+      ctx.putImageData(field,0,0)
+      document.getElementById('rimField').setAttribute('href',c.toDataURL())
+      dock.classList.add('has-optics')
+    }catch{dock.classList.remove('has-optics')}
+  }
+  function layout(){
+    const w=dock.offsetWidth,h=dock.offsetHeight
+    if(width!==w+'x'+h){width=w+'x'+h;step=(dock.getBoundingClientRect().width-12)/4;optics(w,h)}
+    sync();pos=goal;velocity=0;draw()
+  }
+  new MutationObserver(sync).observe(about,{attributes:true,attributeFilter:['open']})
+  window.addEventListener('hashchange',schedule)
+  window.addEventListener('scroll',schedule,{passive:true})
+  window.addEventListener('resize',layout)
+  if(window.ResizeObserver)new ResizeObserver(layout).observe(dock)
+  layout()
+})()
+</script></body>
 </html>
